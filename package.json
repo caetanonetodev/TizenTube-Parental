@@ -1,0 +1,22 @@
+{
+  "name": "tizentube-parental-preview",
+  "appName": "TizenTube Parental",
+  "version": "1.15.2-parental.1",
+  "description": "Local parental controls preview based on reisxd/TizenTube 1.15.2",
+  "packageType": "mods",
+  "websiteURL": "https://youtube.com/tv",
+  "main": "dist/userScript.js",
+  "author": "Reis Can",
+  "keys": [
+    "MediaPlayPause",
+    "MediaPlay",
+    "MediaPause",
+    "MediaStop",
+    "MediaFastForward",
+    "MediaRewind",
+    "MediaTrackNext",
+    "MediaTrackPrevious"
+  ],
+  "license": "GPL-3.0-only",
+  "private": true
+}

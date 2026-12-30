@@ -1,0 +1,12 @@
+import {mkdirSync,copyFileSync,readFileSync,writeFileSync} from 'node:fs';
+const pkg=JSON.parse(readFileSync('package.json','utf8'));
+const code=readFileSync(pkg.main,'utf8');
+if (!code.includes('tt.parental.v1') || !code.includes('Shorts bloqueados')) throw Error('Missing parental controls');
+const out='dist/preview/';
+mkdirSync(out+'dist',{recursive:true});
+Object.assign(pkg,{name:'tizentube-parental-preview',appName:'TizenTube Parental',version:'1.15.2-parental.1',websiteURL:'https://youtube.com/tv',private:true,description:'Local parental controls preview based on reisxd/TizenTube 1.15.2'});
+delete pkg.serviceFile;
+delete pkg.repository;
+for (const f of ['LICENSE',pkg.main]) copyFileSync(f,out+f);
+writeFileSync(out+'package.json',JSON.stringify(pkg,null,2)+'\n');
+writeFileSync(out+'README.md','Local modification of https://github.com/reisxd/TizenTube (GPL-3.0-only), 2026-12-30. PIN for settings and Shorts filtering. DIAL omitted for testing. Source in the parental-controls working tree. Do not redistribute without corresponding source.\n');
